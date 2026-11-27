@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRK Kitchen Store</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f5f5f5;
+}
+
+header{
+background:#e63946;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+header h1{
+font-size:32px;
+}
+
+nav{
+background:#222;
+padding:12px;
+text-align:center;
+}
+
+nav a{
+color:white;
+margin:0 15px;
+text-decoration:none;
+font-weight:bold;
+}
+
+.hero{
+background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+url('https://images.unsplash.com/photo-1556911220-bff31c812dba');
+background-size:cover;
+background-position:center;
+padding:100px 20px;
+text-align:center;
+color:white;
+}
+
+.hero h2{
+font-size:40px;
+margin-bottom:15px;
+}
+
+.search-box{
+text-align:center;
+margin:20px;
+}
+
+.search-box input{
+width:80%;
+max-width:450px;
+padding:12px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+padding:30px;
+}
+
+.product{
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 3px 10px rgba(0,0,0,.15);
+transition:0.3s;
+}
+
+.product:hover{
+transform:translateY(-5px);
+}
+
+.product img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.product-content{
+padding:15px;
+}
+
+.product h3{
+margin-bottom:10px;
+}
+
+.price{
+color:#e63946;
+font-size:22px;
+font-weight:bold;
+margin-bottom:12px;
+}
+
+.btn{
+display:inline-block;
+padding:10px 15px;
+background:#25D366;
+color:white;
+text-decoration:none;
+border-radius:5px;
+font-weight:bold;
+}
+
+.upi-section{
+background:white;
+margin:30px;
+padding:25px;
+border-radius:10px;
+text-align:center;
+}
+
+.contact{
+padding:40px;
+background:#222;
+color:white;
+text-align:center;
+}
+
+footer{
+background:black;
+color:white;
+text-align:center;
+padding:15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Smart Kitchen Store</h1>
+<p>Quality Kitchen Products at Best Prices</p>
+</header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#products">Products</a>
+<a href="#payment">Payment</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section class="hero">
+<h2>Upgrade Your Kitchen Today</h2>
+<p>Cookers, Gas Stoves, Nonstick Cookware & More</p>
+</section>
+
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="Search products...">
+</div>
+
+<section class="products" id="products">
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1585515656973-3f4a8a6464f8?w=600" alt="">
+<div class="product-content">
+<h3>Pressure Cooker 5L</h3>
+<p>High-quality stainless steel cooker.</p>
+<div class="price">₹1,499</div>
+<a class="btn"
+href="https://wa.me/919999999999?text=I%20want%20to%20order%20Pressure%20Cooker%205L">
+Order on WhatsApp
+</a>
+</div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600" alt="">
+<div class="product-content">
+<h3>Glass Top Gas Stove</h3>
+<p>Modern 3 burner gas stove.</p>
+<div class="price">₹3,999</div>
+<a class="btn"
+href="https://wa.me/919999999999?text=I%20want%20to%20order%20Glass%20Top%20Gas%20Stove">
+Order on WhatsApp
+</a>
+</div>
+</div>
+
+<div class="product">
+<img src="https://www.rasoishop.com/cdn/shop/files/Image5_2.png"">
+<div class="product-content">
+<h3>Steel Gas Stove</h3>
+<p>Durable and efficient stove.</p>
+<div class="price">₹2,899</div>
+<a class="btn"
+href="https://wa.me/919999999999?text=I%20want%20to%20order%20Steel%20Gas%20Stove">
+Order on WhatsApp
+</a>
+</div>
+</div>
+
+<div class="product">
+<img src="https://www.rasoishop.com/cdn/shop/products/INFS30S-1.jpg"">
+<div class="product-content">
+<h3>Nonstick Fry Pan</h3>
+<p>Premium nonstick coating.</p>
+<div class="price">₹699</div>
+<a class="btn"
+href="https://wa.me/919999999999?text=I%20want%20to%20order%20Nonstick%20Fry%20Pan">
+Order on WhatsApp
+</a>
+</div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=600" alt="">
+<div class="product-content">
+<h3>Kitchen Accessories Set</h3>
+<p>Useful tools for every kitchen.</p>
+<div class="price">₹499</div>
+<a class="btn"
+href="https://wa.me/919999999999?text=I%20want%20to%20order%20Kitchen%20Accessories%20Set">
+Order on WhatsApp
+</a>
+</div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1584992236310-6edddc08acff?w=600" alt="">
+<div class="product-content">
+<h3>Cookware Combo Set</h3>
+<p>Complete cookware package.</p>
+<div class="price">₹2,499</div>
+<a class="btn"
+href="https://wa.me/919999999999?text=I%20want%20to%20order%20Cookware%20Combo%20Set">
+Order on WhatsApp
+</a>
+</div>
+</div>
+
+</section>
+
+<section id="payment" class="upi-section">
+<h2>UPI Payment</h2>
+<br>
+<p>Send Payment To:</p>
+<h3 style="color:#e63946;">yourupi@paytm</h3>
+<br>
+<p>After payment, send screenshot on WhatsApp.</p>
+
+<br>
+
+<a class="btn"
+href="https://wa.me/919999999999?text=I%20have%20completed%20the%20payment">
+Send Payment Screenshot
+</a>
+</section>
+
+<section id="contact" class="contact">
+<h2>Contact Us</h2>
+<br>
+<p>📞 +91 99999 99999</p>
+<p>📧 GRKkitchenstore@gmail.com</p>
+<p>📍 Bengaluru, Karnataka</p>
+</section>
+
+<footer>
+© 2026 Smart Kitchen Store | All Rights Reserved
+</footer>
+
+<script>
+const searchInput=document.getElementById("searchInput");
+
+searchInput.addEventListener("keyup",function(){
+let filter=searchInput.value.toLowerCase();
+let products=document.querySelectorAll(".product");
+
+products.forEach(product=>{
+let text=product.innerText.toLowerCase();
+product.style.display=text.includes(filter) ? "" : "none";
+});
+});
+</script>
+
+</body>
+</html>
