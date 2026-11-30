@@ -76,6 +76,42 @@
 
     </div>
 </section>
+    <section class="order-section" id="order">
+    <h2>Place Your Order</h2>
+
+    <form id="orderForm">
+        <input type="text" id="customerName" placeholder="Full Name" required>
+
+        <input type="tel" id="mobile" placeholder="Mobile Number" required>
+
+        <textarea id="address" placeholder="Delivery Address" required></textarea>
+
+        <select id="product">
+            <option>Pressure Cooker</option>
+            <option>Non-Stick Pan</option>
+            <option>Gas Stove</option>
+            <option>Mixer Grinder</option>
+            <option>Kitchen Tool Set</option>
+            <option>Glass Top Stove</option>
+        </select>
+
+        <input type="number" id="quantity" value="1" min="1">
+
+        <select id="paymentMethod">
+            <option>Cash on Delivery (COD)</option>
+            <option>UPI Payment</option>
+            <option>Bank Transfer</option>
+        </select>
+
+        <button type="button" onclick="sendWhatsAppOrder()">
+            Order on WhatsApp
+        </button>
+
+        <button type="submit">
+            Place Website Order
+        </button>
+    </form>
+</section>
 
 <section class="about" id="about">
     <h2>About Us</h2>
