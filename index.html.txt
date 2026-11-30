@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>run
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRK Kitchenware Store</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">GRK Kitchenware</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Premium Kitchenware Collection</h1>
+        <p>Quality Kitchen Products at Affordable Prices</p>
+        <a href="#products" class="btn">Shop Now</a>
+    </div>
+</section>
+
+<section id="products">
+    <h2 class="title">Featured Products</h2>
+
+    <div class="product-container">
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1584990347449-a0d4ed6de6b9?w=600" alt="">
+            <h3>Pressure Cooker</h3>
+            <p>₹1499</p>
+            <button onclick="addToCart()">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1514996937319-344454492b37?w=600" alt="">
+            <h3>Non-Stick Pan</h3>
+            <p>₹799</p>
+            <button onclick="addToCart()">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600" alt="">
+            <h3>Gas Stove</h3>
+            <p>₹3999</p>
+            <button onclick="addToCart()">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600" alt="">
+            <h3>Mixer Grinder</h3>
+            <p>₹2499</p>
+            <button onclick="addToCart()">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600" alt="">
+            <h3>Kitchen Tool Set</h3>
+            <p>₹599</p>
+            <button onclick="addToCart()">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=600" alt="">
+            <h3>Glass Top Stove</h3>
+            <p>₹4999</p>
+            <button onclick="addToCart()">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2>About Us</h2>
+    <p>
+        GRK Kitchenware provides premium-quality kitchen products
+        including cookers, gas stoves, non-stick cookware,
+        mixer grinders, and kitchen accessories.
+    </p>
+</section>
+
+<section class="payment">
+    <h2>Order via WhatsApp</h2>
+    <p>Fast ordering and support 
