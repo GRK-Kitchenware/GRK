@@ -6,6 +6,48 @@
 <title>GRK Kitchenware Store</title>
 <link rel="stylesheet" href="style.css">
 </head>
+    <script>
+function sendWhatsAppOrder() {
+
+    let name = document.getElementById('customerName').value;
+    let mobile = document.getElementById('mobile').value;
+    let address = document.getElementById('address').value;
+    let product = document.getElementById('product').value;
+    let quantity = document.getElementById('quantity').value;
+    let payment = document.getElementById('paymentMethod').value;
+
+    let msg =
+`*GRK Kitchenware Order*
+
+Name: ${name}
+Mobile: ${mobile}
+Address: ${address}
+
+Product: ${product}
+Quantity: ${quantity}
+
+Payment Method: ${payment}`;
+
+    let whatsappNumber = "91XXXXXXXXXX";
+
+    window.open(
+      `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`,
+      '_blank'
+    );
+}
+
+document.getElementById("orderForm")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    alert(
+      "Thank you! Your order has been received.\n\nWe will contact you shortly for confirmation and delivery."
+    );
+
+    this.reset();
+});
+</script>
 <body>
 
 <header>
