@@ -1,113 +1,58 @@
-<!DOCTYPE html>
+Correct the query and keep contact section in the bottom<!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GRK Kitchenware Store</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRK Kitchenware Store</title>
+<link rel="stylesheet" href="style.css">
 </head>
+    <script>
+function sendWhatsAppOrder() {
 
-<body>
+    let name = document.getElementById('customerName').value;
+    let mobile = document.getElementById('mobile').value;
+    let address = document.getElementById('address').value;
+    let product = document.getElementById('product').value;
+    let quantity = document.getElementById('quantity').value;
+    let payment = document.getElementById('paymentMethod').value;
 
-    <!-- Header -->
-    <header>
-        <div class="logo">GRK Kitchenware</div>
+    let msg =
+`*GRK Kitchenware Order*
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#products">Products</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
+Name: ${name}
+Mobile: ${mobile}
+Address: ${address}
 
-    <!-- Home -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <h1>Premium Kitchenware Collection</h1>
-            <p>Quality Kitchen Products at Affordable Prices</p>
-            <a href="#products" class="btn">Shop Now</a>
-        </div>
-    </section>
+Product: ${product}
+Quantity: ${quantity}
 
-    <!-- Products Section -->
-    <section id="products">
-        <!-- All Product Cards Here -->
-    </section>
+Payment Method: ${payment}`;
 
-    <!-- Order Section -->
-    <section class="order-section" id="order">
+    let whatsappNumber = "916360627530";
 
-        <h2>Place Your Order</h2>
+    window.open(
+      `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`,
+      '_blank'
+    );
+}
 
-        <form id="orderForm">
+document.getElementById("orderForm")
+.addEventListener("submit", function(e){
 
-            <input type="text" id="customerName" placeholder="Full Name" required>
+    e.preventDefault();
 
-            <input type="tel" id="mobile" placeholder="Mobile Number" required>
+    alert(
+      "Thank you! Your order has been received.\n\nWe will contact you shortly for confirmation and delivery."
+    );
 
-            <textarea id="address" placeholder="Delivery Address" required></textarea>
-
-            <select id="product">
-                <option>Pressure Cooker</option>
-                <option>Non-Stick Pan</option>
-                <option>Gas Stove</option>
-                <option>Mixer Grinder</option>
-                <option>Kitchen Tool Set</option>
-                <option>Glass Top Stove</option>
-            </select>
-
-            <input type="number" id="quantity" value="1" min="1">
-
-            <select id="paymentMethod">
-                <option>Cash on Delivery (COD)</option>
-                <option>UPI Payment</option>
-                <option>Bank Transfer</option>
-            </select>
-
-            <button type="button" onclick="sendWhatsAppOrder()">
-                Order on WhatsApp
-            </button>
-
-            <button type="submit">
-                Place Website Order
-            </button>
-
-        </form>
-
-    </section>
-
-    <!-- About Section -->
-    <section class="about" id="about">
-        <h2>About Us</h2>
-        <p>
-            GRK Kitchenware provides premium-quality kitchen products
-            including cookers, gas stoves, non-stick cookware,
-            mixer grinders and kitchen accessories.
-        </p>
-    </section>
-
-    <!-- Payment Section -->
-    <section class="payment">
-        <h2>Order via WhatsApp</h2>
-        <p>Fast Ordering & Customer Support</p>
-
-        <p>UPI ID: yourupi@okaxis</p>
-
-        <a href="https://wa.me/916360627530" target="_blank" class="btn">
-            Contact on WhatsApp
-        </a>
-    </section>
-
-    <!-- CONTACT SECTION AT BOTTOM -->
-    <section id="contact" class="contact">
-
+    this.reset();
+});
+</script>
+    <!-- Contact Section -->
+<section id="contact" class="contact">
+    <div class="container">
         <h2>Contact GRK Kitchenware</h2>
-
-        <p>
-            We are happy to assist you with product inquiries and orders.
-        </p>
+        <p>We are happy to assist you with product inquiries and orders.</p>
 
         <div class="contact-details">
 
@@ -144,59 +89,128 @@
             </div>
 
         </div>
+    </div>
+</section>
 
-    </section>
+<footer>
+    <p>© 2026 GRK Kitchenware. All Rights Reserved.</p>
+</footer>
+<body>
 
-    <!-- Footer -->
-    <footer>
-        <p>© 2026 GRK Kitchenware. All Rights Reserved.</p>
-    </footer>
+<header>
+    <div class="logo">GRK Kitchenware</div>
 
-    <!-- JavaScript -->
-    <script>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
 
-    function sendWhatsAppOrder() {
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Premium Kitchenware Collection</h1>
+        <p>Quality Kitchen Products at Affordable Prices</p>
+        <a href="#products" class="btn">Shop Now</a>
+    </div>
+</section>
 
-        let name = document.getElementById('customerName').value;
-        let mobile = document.getElementById('mobile').value;
-        let address = document.getElementById('address').value;
-        let product = document.getElementById('product').value;
-        let quantity = document.getElementById('quantity').value;
-        let payment = document.getElementById('paymentMethod').value;
+<section id="products">
+    <h2 class="title">Featured Products</h2>
 
-        let msg =
-`GRK Kitchenware Order
+    <div class="product-container">
 
-Name: ${name}
-Mobile: ${mobile}
-Address: ${address}
+        <div class="product-card">
+            <img src="https://6b0d53c0128ea790bfeac872.imgix.net/sandbox/pressure_cooker.jpg">
+            <h3>Pressure Cooker</h3>
+            <p>₹1,299 - ₹2,499</p>
+            <button onclick="addToCart()">Add to Cart</button>
+        </div>
 
-Product: ${product}
-Quantity: ${quantity}
+        <div class="product-card">
+            <img src="https://6b0d53c0128ea790bfeac872.imgix.net/sandbox/Nonstick_pan.jpg">
+            <h3>Non-Stick Pan</h3>
+            <p>₹649 - ₹1,290</p>
+            <button onclick="addToCart()">Add to Cart</button>
+        </div>
 
-Payment: ${payment}`;
+        <div class="product-card">
+            <img src="https://6b0d53c0128ea790bfeac872.imgix.net/sandbox/2burner%20stove1.jpg">
+            <h3>Gas Stove</h3>
+            <p>₹2,500 - ₹3,500</p>
+            <button onclick="addToCart()">Add to Cart</button>
+        </div>
 
-        let whatsappNumber = "916360627530";
+        <div class="product-card">
+            <img src="https://6b0d53c0128ea790bfeac872.imgix.net/sandbox/mixer.jpg">
+            <h3>Mixer Grinder</h3>
+            <p>₹2,000 - ₹4,200</p>
+            <button onclick="addToCart()">Add to Cart</button>
+        </div>
 
-        window.open(
-            `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`,
-            '_blank'
-        );
-    }
+        <div class="product-card">
+            <img src="https://6b0d53c0128ea790bfeac872.imgix.net/sandbox/Kitchen_toolset.jpg">
+            <h3>Kitchen Tool Set</h3>
+            <p>₹459 - ₹699</p>
+            <button onclick="addToCart()">Add to Cart</button>
+        </div>
 
-    document.getElementById("orderForm")
-    .addEventListener("submit", function(e){
+        <div class="product-card">
+            <img src="https://6b0d53c0128ea790bfeac872.imgix.net/sandbox/Gas-stove_Glasstop.jpg">
+            <h3>Glass Top Stove</h3>
+            <p>₹2,949 - ₹3,990</p>
+            <button onclick="addToCart()">Add to Cart</button>
+        </div>
 
-        e.preventDefault();
+    </div>
+</section>
+    <section class="order-section" id="order">
+    <h2>Place Your Order</h2>
 
-        alert(
-            "Thank you! Your order has been received. We will contact you shortly."
-        );
+    <form id="orderForm">
+        <input type="text" id="customerName" placeholder="Full Name" required>
 
-        this.reset();
-    });
+        <input type="tel" id="mobile" placeholder="Mobile Number" required>
 
-    </script>
+        <textarea id="address" placeholder="Delivery Address" required></textarea>
 
-</body>
-</html>
+        <select id="product">
+            <option>Pressure Cooker</option>
+            <option>Non-Stick Pan</option>
+            <option>Gas Stove</option>
+            <option>Mixer Grinder</option>
+            <option>Kitchen Tool Set</option>
+            <option>Glass Top Stove</option>
+        </select>
+
+        <input type="number" id="quantity" value="1" min="1">
+
+        <select id="paymentMethod">
+            <option>Cash on Delivery (COD)</option>
+            <option>UPI Payment</option>
+            <option>Bank Transfer</option>
+        </select>
+
+        <button type="button" onclick="sendWhatsAppOrder()">
+            Order on WhatsApp
+        </button>
+
+        <button type="submit">
+            Place Website Order
+        </button>
+    </form>
+</section>
+
+<section class="about" id="about">
+    <h2>About Us</h2>
+    <p>
+        GRK Kitchenware provides premium-quality kitchen products
+        including cookers, gas stoves, non-stick cookware,
+        mixer grinders, and kitchen accessories.
+    </p>
+</section>
+
+<section class="payment">
+    <h2>Order via WhatsApp</h2>
+    <p>Fast ordering and support 
