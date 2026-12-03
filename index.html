@@ -75,6 +75,101 @@ function updateCart() {
     });
 }
 </script>
+    <script>
+let cart = [];
+
+function addToCart(name, price) {
+
+    cart.push({
+        name: name,
+        price: Number(price)
+    });
+
+    updateCart();
+}
+
+function updateCart() {
+
+    const count = document.getElementById('cart-count');
+    const items = document.getElementById('cart-items');
+    const total = document.getElementById('cart-total');
+
+    let grandTotal = 0;
+
+    items.innerHTML = '';
+
+    cart.forEach(item => {
+
+        grandTotal += item.price;
+
+        items.innerHTML +=
+            `<li>${item.name} - ₹${item.price}</li>`;
+    });
+
+    count.textContent = cart.length;
+    total.textContent = grandTotal;
+}
+
+function sendWhatsAppOrder() {
+
+    let name =
+        document.getElementById('customerName').value;
+
+    let mobile =
+        document.getElementById('mobile').value;
+
+    let address =
+        document.getElementById('address').value;
+
+    let product =
+        document.getElementById('product').value;
+
+    let quantity =
+        document.getElementById('quantity').value;
+
+    let payment =
+        document.getElementById('paymentMethod').value;
+
+    let msg =
+`GRK Kitchenware Order
+
+Name: ${name}
+Mobile: ${mobile}
+Address: ${address}
+
+Product: ${product}
+Quantity: ${quantity}
+
+Payment: ${payment}`;
+
+    let whatsappNumber = "916360627530";
+
+    let url =
+`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
+
+    window.open(url, '_blank');
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    const form = document.getElementById('orderForm');
+
+    if(form) {
+
+        form.addEventListener('submit', function(e) {
+
+            e.preventDefault();
+
+            alert(
+                'Thank you! Your order has been received.'
+            );
+
+            form.reset();
+        });
+    }
+});
+</script>
+
 <body>
 
 <header>
@@ -146,7 +241,19 @@ function updateCart() {
     </div>
    
 </section>
+<section class="cart-section">
+    <h2>Shopping Cart</h2>
 
+    <p>
+        Cart Items: <span id="cart-count">0</span>
+    </p>
+
+    <ul id="cart-items"></ul>
+
+    <h3>
+        Total: ₹<span id="cart-total">0</span>
+    </h3>
+</section>
     <form id="orderForm">
         <input type="text" id="customerName" placeholder="Full Name" required>
 
