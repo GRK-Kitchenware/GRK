@@ -1,39 +1,41 @@
-let cartCount = 0;
+<script>
 
-function addToCart() {
-    cartCount++;
+let cart = [];
 
-    document.getElementById("cart").innerHTML =
-        "🛒 Cart: " + cartCount;
+function addToCart(name, price) {
 
-    alert("Item Added To Cart");
+    cart.push({
+        name: name,
+        price: price
+    });
+
+    updateCart();
+
+    alert(name + " added to cart!");
 }
+
 function updateCart() {
 
-    document.getElementById("cart-count").innerText = cart.length;
+    let count = document.getElementById("cart-count");
+    let items = document.getElementById("cart-items");
+    let total = document.getElementById("cart-total");
 
-    let cartItems = document.getElementById("cart-items");
-    let total = 0;
+    count.innerText = cart.length;
 
-    cartItems.innerHTML = "";
+    items.innerHTML = "";
+
+    let grandTotal = 0;
 
     cart.forEach(item => {
 
-        total += item.price;
+        grandTotal += item.price;
 
-        cartItems.innerHTML += `
+        items.innerHTML += `
             <li>${item.name} - ₹${item.price}</li>
         `;
     });
 
-    document.getElementById("cart-total").innerText = total;
+    total.innerText = grandTotal;
 }
-window.open(
- `<a href="https://wa.me/...`
-);
-let url =
-`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
 
-window.open(url, "_blank");
-<img src="<a href='https://...'>
-    <img src="https://6b0d53c0128ea790bfeac872.imgix.net/sandbox/pressure_cooker.jpg" alt="Pressure Cooker">
+</script>
