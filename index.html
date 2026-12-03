@@ -237,15 +237,14 @@ document.addEventListener('DOMContentLoaded', function() {
             <p>₹2,949 - ₹3,990</p>
             <button onclick="addToCart('Glass Top Stove',2949)">Add to Cart</button>
         </div>
+        </section> <!-- Products Section Ends -->
 
-    </div>
-   
-</section>
 <section class="cart-section">
     <h2>Shopping Cart</h2>
 
     <p>
-        Cart Items: <span id="cart-count">0</span>
+        Cart Items:
+        <span id="cart-count">0</span>
     </p>
 
     <ul id="cart-items"></ul>
@@ -253,6 +252,61 @@ document.addEventListener('DOMContentLoaded', function() {
     <h3>
         Total: ₹<span id="cart-total">0</span>
     </h3>
+</section>
+
+<section class="order-section">
+
+<form id="orderForm">
+
+    <input type="text"
+           id="customerName"
+           placeholder="Full Name"
+           required>
+
+    <input type="tel"
+           id="mobile"
+           placeholder="Mobile Number"
+           required>
+
+    <textarea id="address"
+              placeholder="Delivery Address"
+              required></textarea>
+
+    <select id="product">
+        <option>Pressure Cooker</option>
+        <option>Non-Stick Pan</option>
+        <option>Gas Stove</option>
+        <option>Mixer Grinder</option>
+        <option>Kitchen Tool Set</option>
+        <option>Glass Top Stove</option>
+    </select>
+
+    <input type="number"
+           id="quantity"
+           value="1"
+           min="1">
+
+    <select id="paymentMethod">
+        <option>Cash on Delivery (COD)</option>
+        <option>UPI Payment</option>
+        <option>Bank Transfer</option>
+    </select>
+
+    <button type="button"
+            onclick="sendWhatsAppOrder()">
+        Order on WhatsApp
+    </button>
+
+    <button type="submit">
+        Place Website Order
+    </button>
+
+</form>
+
+</section>
+
+    </div>
+
 </section>
     <form id="orderForm">
         <input type="text" id="customerName" placeholder="Full Name" required>
@@ -286,8 +340,8 @@ document.addEventListener('DOMContentLoaded', function() {
         <button type="submit">
             Place Website Order
         </button>
-    
-<script>
+    <script>
+
 let cart = [];
 
 function addToCart(name, price) {
@@ -304,13 +358,16 @@ function addToCart(name, price) {
 
 function updateCart() {
 
-    const count = document.getElementById("cart-count");
-    const items = document.getElementById("cart-items");
-    const total = document.getElementById("cart-total");
+    const count =
+        document.getElementById("cart-count");
+
+    const items =
+        document.getElementById("cart-items");
+
+    const total =
+        document.getElementById("cart-total");
 
     let grandTotal = 0;
-
-    count.textContent = cart.length;
 
     items.innerHTML = "";
 
@@ -318,15 +375,15 @@ function updateCart() {
 
         grandTotal += item.price;
 
-        items.innerHTML += `
-            <li>${item.name} - ₹${item.price}</li>
-        `;
+        items.innerHTML +=
+            `<li>${item.name} - ₹${item.price}</li>`;
     });
 
+    count.textContent = cart.length;
     total.textContent = grandTotal;
 }
+
 </script>
-        
     </form>
 </section>
 <!-- Contact Section -->
