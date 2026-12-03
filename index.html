@@ -75,6 +75,41 @@ function updateCart() {
     });
 }
 </script>
+        <script>
+let cart = [];
+
+function addToCart(name, price) {
+
+    cart.push({
+        name: name,
+        price: Number(price)
+    });
+
+    updateCart();
+}
+
+function updateCart() {
+
+    const count = document.getElementById('cart-count');
+    const items = document.getElementById('cart-items');
+    const total = document.getElementById('cart-total');
+
+    let grandTotal = 0;
+
+    items.innerHTML = '';
+
+    cart.forEach(item => {
+
+        grandTotal += item.price;
+
+        items.innerHTML +=
+            `<li>${item.name} - ₹${item.price}</li>`;
+    });
+
+    count.textContent = cart.length;
+    total.textContent = grandTotal;
+}
+
 
 function sendWhatsAppOrder() {
 
