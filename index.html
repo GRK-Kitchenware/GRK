@@ -180,17 +180,45 @@ function updateCart() {
             Place Website Order
         </button>
     
-<section class="cart-section">
-    <h2>Shopping Cart</h2>
+<script>
+let cart = [];
 
-    <p>
-        Cart Items: <span id="cart-count">0</span>
-    </p>
+function addToCart(name, price) {
 
-    <ul id="cart-items"></ul>
+    price = Number(price);
 
-    <h3>Total: ₹<span id="cart-total">0</span></h3>
-</section>
+    cart.push({
+        name: name,
+        price: price
+    });
+
+    updateCart();
+}
+
+function updateCart() {
+
+    const count = document.getElementById("cart-count");
+    const items = document.getElementById("cart-items");
+    const total = document.getElementById("cart-total");
+
+    let grandTotal = 0;
+
+    count.textContent = cart.length;
+
+    items.innerHTML = "";
+
+    cart.forEach(item => {
+
+        grandTotal += item.price;
+
+        items.innerHTML += `
+            <li>${item.name} - ₹${item.price}</li>
+        `;
+    });
+
+    total.textContent = grandTotal;
+}
+</script>
         
     </form>
 </section>
