@@ -147,6 +147,20 @@ function updateCart() {
 </section>
     <section class="order-section" id="order">
     <h2>Place Your Order</h2>
+        <section class="cart-section">
+    <h2>Shopping Cart</h2>
+
+    <p>
+        Items in Cart:
+        <span id="cart-count">0</span>
+    </p>
+
+    <ul id="cart-items"></ul>
+
+    <h3>
+        Total: ₹<span id="cart-total">0</span>
+    </h3>
+</section>
 
     <form id="orderForm">
         <input type="text" id="customerName" placeholder="Full Name" required>
@@ -182,6 +196,22 @@ function updateCart() {
         <button type="submit">
             Place Website Order
         </button>
+        <button onclick="addToCart('Non-Stick Pan',649)">
+    Add to Cart
+</button>
+        <button onclick="addToCart('Gas Stove',2500)">
+    Add to Cart
+</button>
+        <button onclick="addToCart('Mixer Grinder',2000)">
+    Add to Cart
+</button>
+        <button onclick="addToCart('Kitchen Tool Set',459)">
+    Add to Cart
+</button>
+        <button onclick="addToCart('Glass Top Stove',2949)">
+    Add to Cart
+</button>
+        
     </form>
 </section>
 <!-- Contact Section -->
