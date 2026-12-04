@@ -1,4 +1,39 @@
 <script>
+let cart = [
+    {
+        name: "Mixer Grinder",
+        price: 2000,
+        quantity: 1
+    },
+    {
+        name: "Kitchen Tool Set",
+        price: 459,
+        quantity: 1
+    }
+     {
+        name: "Glass Top Stove",
+        price: 2,949,
+        quantity: 1
+    }
+{
+        name: "Gas Stove",
+        price: 2,500,
+        quantity: 1
+    }
+{
+        name: "Pressure Cooker",
+        price: 500,
+        quantity: 1
+    }
+{
+        name: "Non-Stick Pan",
+        price: 650,
+        quantity: 1
+    }
+
+];
+</script>
+<script>
 
 let cart = [];
 
@@ -15,16 +50,23 @@ function addToCart(name, price) {
 }
 
 function updateCart() {
+    let total = 0;
+    let cartHTML = "";
 
-    let count = document.getElementById("cart-count");
-    let items = document.getElementById("cart-items");
-    let total = document.getElementById("cart-total");
-    window.onload = function() {
+    cart.forEach(item => {
+        total += Number(item.price) * Number(item.quantity);
 
-        this.reset();
+        cartHTML += `
+            <div>
+                ${item.name} - ₹${item.price} x ${item.quantity}
+            </div>
+        `;
     });
 
-};
+    document.getElementById("cartItems").innerHTML = cartHTML;
+    document.getElementById("cartCount").textContent = cart.length;
+    document.getElementById("cartTotal").textContent = `₹${total}`;
+}
 
     count.innerText = cart.length;
 
