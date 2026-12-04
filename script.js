@@ -48,7 +48,8 @@ function addToCart(name, price) {
 
     alert(name + " added to cart!");
 }
-
+</script>
+<script>
 function updateCart() {
     let total = 0;
     let cartHTML = "";
@@ -66,6 +67,48 @@ total += parseFloat(item.price.toString().replace("₹", ""));
     document.getElementById("cartItems").innerHTML = cartHTML;
     document.getElementById("cartCount").textContent = cart.length;
     document.getElementById("cartTotal").textContent = `₹${total}`;
+}
+function placeWebsiteOrder() {
+
+    const customerName =
+        document.getElementById('customerName').value;
+
+    const customerPhone =
+        document.getElementById('customerPhone').value;
+
+    const customerAddress =
+        document.getElementById('customerAddress').value;
+
+    if(cart.length === 0){
+        alert("Your cart is empty!");
+        return;
+    }
+
+    if(customerName === "" ||
+       customerPhone === "" ||
+       customerAddress === ""){
+        alert("Please fill all details.");
+        return;
+    }
+
+    let orderSummary = "";
+
+    cart.forEach(item => {
+        orderSummary += `${item.name} - ₹${item.price}\n`;
+    });
+
+    let total = cart.reduce((sum, item) =>
+        sum + Number(item.price), 0);
+
+    alert(
+        "Order Placed Successfully!\n\n" +
+        "Customer: " + customerName +
+        "\nPhone: " + customerPhone +
+        "\nTotal: ₹" + total
+    );
+
+    cart = [];
+    updateCart();
 }
 
     count.innerText = cart.length;
