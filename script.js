@@ -33,17 +33,6 @@ let cart = [
 
 ];
 </script>
-<script>
-
-let cart = [];
-
-function addToCart(name, price) {
-
-    cart.push({
-        name: name,
-        price: price
-    });
-
     updateCart();
 
     alert(name + " added to cart!");
@@ -53,7 +42,7 @@ function addToCart(name, price) {
 function updateCart() {
     let total = 0;
     let cartHTML = "";
-
+let whatsappNumber = "916360627530";
     cart.forEach(item => {
         total += Number(item.price) * Number(item.quantity);
 total += parseFloat(item.price.toString().replace("₹", ""));
@@ -70,42 +59,36 @@ total += parseFloat(item.price.toString().replace("₹", ""));
 }
 function placeWebsiteOrder() {
 
-    const customerName =
-        document.getElementById('customerName').value;
+    let name = document.getElementById("customerName").value;
+    let mobile = document.getElementById("mobile").value;
+    let address = document.getElementById("address").value;
 
-    const customerPhone =
-        document.getElementById('customerPhone').value;
-
-    const customerAddress =
-        document.getElementById('customerAddress').value;
-
-    if(cart.length === 0){
-        alert("Your cart is empty!");
-        return;
-    }
-
-    if(customerName === "" ||
-       customerPhone === "" ||
-       customerAddress === ""){
+    if(name === "" || mobile === "" || address === ""){
         alert("Please fill all details.");
         return;
     }
 
-    let orderSummary = "";
+    if(cart.length === 0){
+        alert("Your cart is empty.");
+        return;
+    }
 
-    cart.forEach(item => {
-        orderSummary += `${item.name} - ₹${item.price}\n`;
-    });
-
-    let total = cart.reduce((sum, item) =>
-        sum + Number(item.price), 0);
+    let total = cart.reduce(
+        (sum,item) => sum + item.price,
+        0
+    );
 
     alert(
         "Order Placed Successfully!\n\n" +
-        "Customer: " + customerName +
-        "\nPhone: " + customerPhone +
-        "\nTotal: ₹" + total
+        "Customer: " + name +
+        "\nTotal Amount: ₹" + total
     );
+
+    cart = [];
+    updateCart();
+
+    document.getElementById("orderForm").reset();
+}
 
     cart = [];
     updateCart();
@@ -128,6 +111,7 @@ function placeWebsiteOrder() {
     let url =
 `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
 
+window.open(url, "_blank");
 window.open(url, "_blank");
 
     total.innerText = grandTotal;
