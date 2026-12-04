@@ -55,7 +55,7 @@ function updateCart() {
 
     cart.forEach(item => {
         total += Number(item.price) * Number(item.quantity);
-
+total += parseFloat(item.price.toString().replace("₹", ""));
         cartHTML += `
             <div>
                 ${item.name} - ₹${item.price} x ${item.quantity}
