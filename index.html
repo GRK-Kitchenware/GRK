@@ -533,6 +533,17 @@ function sendWhatsAppOrder(){
         alert("Cart is empty");
         return;
     }
+    function placeWebsiteOrder() {
+
+   // Send Email using EmailJS
+
+   // Open WhatsApp
+   const phone = "916360627530";
+   const message = "New Kitchenware Order";
+   window.open(
+      `https://wa.me/${phone}?text=${encodeURIComponent(message)}`
+   );
+}
 
     let msg =
 `GRK Kitchenware Order
